@@ -2,9 +2,11 @@
 
 import numpy as np
 
+# d theta / d t = v/l * sin(omega * t - theta)
 def delta_theta(omega, v, l, theta, t):
     return v/l * np.sin(omega * t - theta)
 
+# Runge-Kutta method to calculate delta theta, given delta_t
 def rk4(omega, v, l, theta, t, delta_t):
     k_1 = delta_theta(omega, v, l, theta, t)
     k_2 = delta_theta(omega, v, l, theta + k_1 * delta_t / 2, t + delta_t / 2)
@@ -17,11 +19,16 @@ def print_angle(t, theta, vehicle):
           f"relative = {(theta - vehicle) / np.pi * 180.0:.2f} deg")
 
 def sim():
+    # initial angle
     theta_0 = 30.0 / 180.0 * np.pi  # 30 deg
 
+    # time interval
     delta_t = 0.01  # seconds
+    # yaw rate
     omega = 10.0 / 180.0 * np.pi  # 5 deg/s
+    # longitudial speed
     v = 3.0  # m/s
+    # distance from the hitch point to the axis
     l = 4.0  # m
 
     theta = theta_0
@@ -31,8 +38,10 @@ def sim():
         theta += rk4(omega, v, l, theta, t, delta_t) * delta_t
         print_angle(t, theta, omega * t)
     
+    # Rotation radius
     R = v / omega
     print(f"R = {R} m")
+    # For comparison, this calculates the converged angle directly
     theta_stable = np.pi / 2 - np.arccos(l/R)
     print(f"theta_stable = {theta_stable / np.pi * 180.0} deg")
 
