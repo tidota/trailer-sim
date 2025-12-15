@@ -39,7 +39,7 @@ def sim():
         print_angle(t, theta, omega * t)
     
     # Rotation radius
-    R = v / omega
+    R = v / omega if omega != 0 else float('inf')
     print(f"R = {R} m")
     # For comparison, this calculates the converged angle directly
     theta_stable = np.pi / 2 - np.arccos(l/R)
